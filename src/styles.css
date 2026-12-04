@@ -40,12 +40,8 @@ button, input, select { font: inherit; color: inherit; }
 .ls-right { right: 12px; width: 352px; }
 body.ls-clean .ls-panel, body.ls-clean .ls-dock { display: none; }
 
-.ls-head { padding: 14px 16px 8px; }
-.ls-brand { display: flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 750; letter-spacing: 0.2px; }
-.ls-brand i { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #0a101d 32%, var(--accent) 36%); display: inline-block; }
-.ls-sub { color: var(--dim); font-size: 12px; margin-top: 2px; }
 
-.ls-tabs { display: flex; gap: 4px; padding: 6px 12px 10px; }
+.ls-tabs { display: flex; gap: 4px; padding: 12px 12px 10px; }
 .ls-tab { flex: 1; padding: 7px 0; border-radius: 8px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-weight: 600; color: var(--dim); }
 .ls-tab[aria-selected='true'] { background: rgba(255, 77, 106, 0.18); border-color: rgba(255, 77, 106, 0.55); color: var(--text); }
 

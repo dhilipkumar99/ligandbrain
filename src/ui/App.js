@@ -173,9 +173,6 @@ export default class App {
     };
     this.list = h('div', { class: 'ls-list', role: 'listbox' });
     this.root.append(h('aside', { class: 'ls-panel ls-left' },
-      h('header', { class: 'ls-head' },
-        h('div', { class: 'ls-brand' }, h('i'), 'Ligandscape'),
-        h('div', { class: 'ls-sub' }, 'Receptor & drug atlas of the human brain')),
       h('div', { class: 'ls-tabs', role: 'tablist' }, this.tabs.receptors, this.tabs.drugs),
       h('div', { class: 'ls-search' }, this.search),
       this.list));
