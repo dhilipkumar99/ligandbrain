@@ -1,0 +1,6 @@
+neuromaps>=0.0.5
+nilearn>=0.10
+nibabel>=5
+scikit-image>=0.22
+scipy>=1.11
+numpy>=1.26
