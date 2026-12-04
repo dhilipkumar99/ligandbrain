@@ -42,22 +42,28 @@ export async function loadBrain(base, lod, onProgress = () => {}) {
   const manifest = await (await fetch(`${root}brain.json`)).json();
   const res = await fetch(`${root}brain.bin`);
   if (!res.ok) throw new Error(`Could not load ${lod} brain (${res.status}). Run "npm run data:brain".`);
+  // content-length is the COMPRESSED size when the server gzips (GitHub Pages does), so it
+  // cannot size the buffer: collect chunks and use it only to report progress.
   const total = Number(res.headers.get('content-length')) || 0;
   let buffer;
-  if (res.body && total) {
+  if (res.body) {
     const reader = res.body.getReader();
-    const bytes = new Uint8Array(total);
+    const chunks = [];
     let got = 0;
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
-      bytes.set(value, got);
+      chunks.push(value);
       got += value.length;
-      onProgress(got / total);
+      if (total) onProgress(Math.min(1, got / total));
     }
+    const bytes = new Uint8Array(got);
+    let at = 0;
+    for (const c of chunks) { bytes.set(c, at); at += c.length; }
     buffer = bytes.buffer;
   } else {
     buffer = await res.arrayBuffer();
   }
+  onProgress(1);
   return decode(manifest, buffer);
 }
